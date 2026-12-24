@@ -2,6 +2,10 @@
 
 Project files for *Unity Technical Artist: Lighting for Game Development*.
 
+## UnityCar · record and compare 3D lighting
+
+[Open the lab](LightingBench/README.md) for the current garage and new showroom. [Watch all 46 cases](LightingBench/Findings.md) with FPS, P95, CPU, GPU and resident memory or double-click [Run Lighting.command](Run%20Lighting.command) to bake, build and record from the current checkout. The [maintenance index](AI-INDEX.md) lists which inputs require a new measurement. These recordings extend the historical source inventory below.
+
 ## Revisit the exercises in Unity 6.7
 
 Start with [the 82-scene inventory](Scene-audit.md). The original lesson notes and assets remain available under [Assets](Assets). The table below updates the conclusions for Unity 6000.7.0f1 with URP 17.7.0. Work in a copy so the original lighting data survives an import or a new bake.

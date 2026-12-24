@@ -40,3 +40,9 @@ Logs
 ProjectSettings
 UserSettings
 Assets/_Review/.DS_Store
+
+# Local Unity lighting comparison projects and Players
+/Cache/
+.DS_Store
+/LightingBench/Runs/
+/LightingBench/__pycache__/

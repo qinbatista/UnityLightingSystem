@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车库光照实验室 · Qin / Unity 6.7</title>
+<style>
+:root{color-scheme:dark;--bg:#121413;--panel:#1d201f;--edge:#343937;--ink:#f4f3ec;--muted:#adb5b0;--amber:#ffbf76;--aqua:#80dfc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}button,select,a,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--amber)}button,select,.pill{background:#292e2b;border:1px solid var(--edge);border-radius:6px;padding:7px 13px}a{color:var(--amber);text-decoration:none}a:hover,button:hover{color:white;background:#363a37}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--aqua)}
+header,.row,.rail button,.mediaTitle,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:15px 3vw;border-bottom:1px solid var(--edge);background:#191b1a}header b{font-size:18px;letter-spacing:1px}header i{font:700 13px Menlo,monospace;letter-spacing:2px;color:var(--amber);margin-right:12px}header .row,footer,.row{flex-wrap:wrap}.shell{max-width:1810px;display:grid;grid-template-columns:235px minmax(0,1fr);margin:auto}.rail{height:100vh;overflow:auto;position:sticky;top:0;border-right:1px solid var(--edge);padding:16px 10px 35px;scrollbar-width:thin}.rail h3{color:var(--muted);font-size:12px;letter-spacing:1px;margin:17px 10px 7px}.rail button{width:100%;border:0;padding:8px 9px;background:transparent;text-align:left;font-size:13px;gap:4px}.rail button:hover{background:var(--panel)}.rail button.active{background:#453628;color:var(--amber)}.rail small{font:12px Menlo,monospace;opacity:.72}
+main{padding:24px min(3vw,44px) 60px;min-width:0}h1{font-size:clamp(23px,2.3vw,34px);line-height:1.3;letter-spacing:-.03em;margin:4px 0 12px}p{margin:5px 0}.meta,.muted,small,summary{color:var(--muted)}.meta{font:12px/1.7 Menlo,monospace;letter-spacing:.4px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.pane{min-width:0}.mediaTitle{padding:6px 0 9px}.mediaTitle strong{font-size:15px}.mediaTitle span{color:var(--muted);font-size:12px}.pane+.pane .mediaTitle span{color:var(--aqua)}
+video{width:100%;display:block;aspect-ratio:16/9;background:#090909;object-fit:contain;border-radius:6px}#timeline{min-width:70px;flex:1}#play,.primary{background:var(--amber);border-color:transparent;color:#231909;font-weight:600}.controls{padding:6px 0 12px}.controls button{padding:6px 12px}.score{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--edge);border-radius:8px;overflow:hidden;margin:6px 0 16px;border:1px solid var(--edge)}.metric{background:var(--panel);padding:14px 12px;min-width:0}.metric b{font:600 clamp(18px,1.8vw,28px)/1.5 Menlo,monospace;display:block;letter-spacing:-.045em}.metric span{font:12px Menlo,monospace;color:var(--muted)}.pos{color:var(--aqua)!important}.neg{color:var(--amber)!important}.call{display:grid;grid-template-columns:1fr 1fr;gap:24px}.call h3{font-size:13px;margin:0 0 5px;color:var(--aqua)}.call div+div h3{color:var(--amber)}.call p{color:#d4dad5;line-height:1.7}details{margin:14px 0;border-top:1px solid var(--edge);padding-top:12px}summary{cursor:pointer;color:var(--ink);font-weight:600}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #303633}th{color:var(--muted);font-weight:400}th:first-child,td:first-child{text-align:left}td:nth-child(3){color:var(--aqua)}.scroll{overflow:auto}#catalog button{border:0;background:none;padding:0;color:var(--amber)}#catalog tr:hover{background:#202420}pre{overflow:auto;font-size:12px}footer{margin-top:15px;font-size:12px;color:var(--muted)}.small{font-size:12px}#mobile{display:none}.state{font:12px/1.65 Menlo,monospace;overflow-wrap:anywhere;color:var(--muted)}select{max-width:100%}.eyebrow{font-size:12px;color:var(--amber);letter-spacing:1px}.info{padding:10px 0;color:var(--muted);font-size:13px}
+@media(max-width:1160px){.score{grid-template-columns:repeat(3,1fr)}.metric{padding:8px 12px}.metric b{font-size:21px}.shell{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:900px){.shell{display:block}.rail{display:none}#mobile{display:block;width:100%;margin:0 0 15px}header{flex-wrap:wrap}main{padding:16px}header .row{font-size:12px}.meta{font-size:11px}.hero{gap:7px}.call{gap:10px}h1{font-size:23px}.mediaTitle{flex-wrap:wrap;gap:2px}.mediaTitle strong{width:100%;font-size:12px}.mediaTitle a{font-size:12px}.mediaTitle span{font-size:11px}.controls{gap:7px}.score{gap:1px}.metric span{font-size:11px}.metric{padding:8px}.metric b{font-size:19px}.call{grid-template-columns:1fr}.controls button{padding:5px 8px;font-size:12px}.controls label{font-size:12px}}
+</style></head>
+<body>
+<header><b><i>QIN / 03</i>车库光照实验室</b><div class="row"><a href="#all" id="allLink">全部数据</a><a href="measurements.csv" download>下载 CSV</a><a href="evidence.zip" download>逐帧原始数据 ↗</a></div></header>
+<div class="shell"><nav class="rail" aria-label="测试方案" id="rail"></nav>
+<main id="top">
+<select id="mobile" aria-label="选择案例"></select>
+<div class="meta" id="specs"></div>
+<div class="row"><div><div class="eyebrow" id="category"></div><h1 id="headline"></h1></div><div class="row"><button id="prev" aria-label="上一个案例">←</button><span id="page" class="meta"></span><button id="next" aria-label="下一个案例">→</button></div></div>
+<div class="hero">
+<div class="pane"><div class="mediaTitle"><span>当前 · 参考</span><strong id="lt"></strong><a id="lj" target="_blank">原图 ↗</a></div><video id="left" muted playsinline preload="metadata" aria-label="参考录像"></video></div>
+<div class="pane"><div class="mediaTitle"><span>候选 · 实测</span><strong id="rt"></strong><a id="rj" target="_blank">原图 ↗</a></div><video id="right" muted playsinline preload="metadata" aria-label="候选录像"></video></div>
+</div>
+<div class="row controls"><button id="play">同步播放</button><input type="range" id="timeline" min="0" max="47" value="0" aria-label="同步帧"><span id="frame" class="meta">01 / 48</span><label><input type="checkbox" id="auto"> 连播全部</label><button id="full">放大</button></div>
+<div class="row small"><span class="muted">大字为右侧实测值，下方标出左侧参考值</span><span id="delta"></span></div>
+<div class="score" id="scores"></div>
+<div class="call"><div><h3>为什么这样配</h3><p id="why"></p></div><div><h3>什么时候不选</h3><p id="risk"></p></div></div>
+<p id="observed" class="info"></p>
+<div class="row"><label>更换左侧参考　<select id="base"></select></label><button id="reset">回到指定对照</button></div>
+<details open><summary>逐项对照与波动</summary><div class="scroll"><table id="pair"></table></div>
+<p class="info">CPU 为游戏进程占用，100% 代表用满一个逻辑核。GPU 占用来自整机，受其他应用影响。未锁帧时 GPU 可能一直满载，优先比较耗时与 P95。RSS 为进程常驻内存，Unity 分配量与它有重叠。两者都不能单独代表显存。</p></details>
+<details><summary>运行时配置与烘焙记录</summary><div class="scroll"><table id="state"></table></div><pre id="bakes"></pre></details>
+<details><summary>如何读这组数据</summary>
+<p>每项独立启动一次 macOS Metal Player，关闭垂直同步，不限帧。固定输出到 1280×720 离屏目标，沿同一条轨迹预热 144 帧，再跑 3 轮，每轮 480 帧。计时结束后独立录制 48 帧，以每秒 16 帧回放，录制和编码不计入测速。每项用总帧数除以三轮总墙钟时间。用于比较渲染吞吐，不能当作屏幕刷新率、整局游戏帧率或手机表现。</p>
+<p>按帧间隔从小到大取第 95 百分位。主线程和 GPU 耗时来自 FrameTimingManager，仅统计时间戳唯一的有效值。流水线可并行，GPU 时间可能超过平均帧间隔。CPU 消耗为 getrusage 的进程总时间除以帧数。每 8 帧和轮尾采样 RSS，每轮收尾读取 Unity 分配量。每约 50 ms 查询一次整机 GPU，按每轮起止时间筛选。缺读数显示 —。相邻轮次不能替代多次冷启动或持续热机。小幅领先、波动区间重叠都应交换顺序重测。</p>
+<p>原仓库未收录 ProjectSettings。统一使用重建的线性颜色空间、URP 17.7、1× MSAA、关闭静态合批和 Raw 网格缓冲，允许软阴影，原顶灯本身不投影。按相同采样预算重新烘焙。保留原素材，比较对象仅为本次基线。组合方案、缺灯或画面变暗不能直接记为等画质优化。</p>
+<p class="state" id="hash"></p></details>
+<details id="all"><summary>全部案例 · 选择行标题切换画面</summary><div class="scroll"><table id="catalog"></table></div></details>
+<footer><span>QIN · UNITY CAR / 6.7</span><a href="data.json">配置与测量 JSON ↗</a></footer>
+</main></div>
+<script>
+const DATA=__CAR_DATA__;
+const list=DATA.records, by=Object.fromEntries(list.map(x=>[x.id,x])), $=id=>document.getElementById(id);
+const videos=[$("left"),$("right")], fmt=(n,d=1)=>n==null?"—":n.toFixed(d);
+const metrics=[["fps","平均 FPS",1],["p95","P95 帧间隔 · ms",2],["gpuMs","GPU · ms",2],["cpuPct","进程 CPU · %",1],["gpuPct","整机 GPU · %",1],["rss","常驻 · MiB",1]];
+const extra=[["meanMs","平均帧间隔 · ms",2],["p50","P50 · ms",2],["p99","P99 · ms",2],["worstMs","最长帧间隔 · ms",2],["cpuMs","CPU 消耗 · ms/帧",3],["mainMs","主线程 · ms",2],["gpuP95","GPU P95 · ms",2],["peakRSS","采样峰值 RSS · MiB",1],["unity","Unity 分配 · MiB",1],["gpuSamples","整机 GPU 样本",0],["gpuFrames","有效 GPU 耗时帧",0]];
+let ix=4, base, busy=false, seq=0;
+const options=list.map((r,i)=>'<option value="'+r.id+'">'+String(i+1).padStart(2,"0")+'　'+r.title+'</option>').join("");
+$("base").innerHTML=$("mobile").innerHTML=options;
+const row=values=>'<tr>'+values.map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+const head=values=>'<tr>'+values.map(v=>'<th>'+v+'</th>').join("")+'</tr>';
+$("rail").innerHTML='<div class="row muted small" style="padding:6px 9px">测试方案<span>FPS</span></div>'+list.map((r,i)=>(i===0||r.group!==list[i-1].group?'<h3>'+r.group+'</h3>':'')+'<button data-i="'+i+'">'+r.title+'<small>'+fmt(r.metrics.fps,0)+'</small></button>').join("");
+$("catalog").innerHTML=head(["案例",...metrics.map(x=>x[1])])+list.map((r,i)=>row(['<button data-i="'+i+'">'+r.title+'</button>',...metrics.map(([k,t,d])=>fmt(r.metrics[k],d))])).join("");
+const s=list[0].state;
+$("specs").textContent=s.device+"  ·  "+s.cores+" 核  /  "+s.api+"  /  Unity "+s.engine+"  /  1280 × 720  /  "+list.length+" 组";
+$("hash").textContent=DATA.inputs+" 个输入文件  ·  SHA-256  "+DATA.inputHash;
+$("bakes").textContent=DATA.bakes.join("\n");
+function pause(){busy=false;videos.forEach(v=>v.pause());$("play").textContent="同步播放"}
+function draw(i,b,go=false){
+  pause();seq++;ix=(i+list.length)%list.length;
+  const r=list[ix],l=by[b||r.ref||r.id];base=l.id;
+  $("lt").textContent=l.title;$("rt").textContent=$("headline").textContent=r.title;
+  $("mobile").value=r.id;$("base").value=l.id;$("category").textContent=r.group;
+  $("page").textContent=(ix+1)+" / "+list.length;
+  $("why").textContent=r.why;$("risk").textContent=r.risk;
+  $("observed").textContent=(r.id==="local"||r.id==="masked"?"入盒和出盒的 SSR 读数依次为 "+r.crossing.join(" → ")+"。 ":"")+
+   (l.id!==(r.ref||r.id)?"已改用自选参考，说明仍以原对照为准。 ":"")+
+   (l.id===r.id?"这是参考基线，两侧使用同一录像。":"三轮 FPS 范围"+(Math.max(...l.passes)>=Math.min(...r.passes)&&Math.max(...r.passes)>=Math.min(...l.passes)?"有重叠，先复测再下结论。":"分开，采用前仍需检查画质和目标设备。"));
+  document.querySelectorAll("#rail button").forEach((n,k)=>n.classList.toggle("active",k===ix));
+  const act=document.querySelector("#rail .active");$("rail").scrollTop=act.offsetTop-$("rail").clientHeight*.42;
+  [l,r].forEach((a,j)=>{let v=videos[j],p="media/"+a.id;v.poster=p+".jpg";v.src=p+".mp4";$(j?"rj":"lj").href=v.poster;v.load()});
+  $("scores").innerHTML=metrics.map(([k,t,d])=>'<div class="metric"><small>'+t+'</small><b>'+fmt(r.metrics[k],d)+'</b><span>← '+fmt(l.metrics[k],d)+'</span></div>').join("");
+  let delta=(r.metrics.fps/l.metrics.fps-1)*100;
+  $("delta").textContent="FPS "+(delta>=0?"+":"")+fmt(delta)+"%";$("delta").className=delta>=0?"pos":"neg";
+  let titles=head(["指标","左 · "+l.title,"右 · "+r.title]);
+  $("pair").innerHTML=titles+row(["三轮 FPS",l.passes.join(" / "),r.passes.join(" / ")])+[...metrics,...extra].map(([k,t,d])=>row([t,fmt(l.metrics[k],d),fmt(r.metrics[k],d)])).join("");
+  $("state").innerHTML=head(["实际读取","左","右"])+Object.keys(r.state).map(k=>row([k,l.state[k],r.state[k]])).join("")+row(["probe.updateCount",l.probeVersions,r.probeVersions]);
+  frame(0);if(go) play();
+}
+function frame(n){$("timeline").value=n;$("frame").textContent=String(n+1).padStart(2,"0")+" / 48"}
+function play(){
+ const ticket=seq;busy=true;$("play").textContent="暂停";
+ if(videos.some(v=>v.ended))videos.forEach(v=>v.currentTime=0);
+ Promise.all(videos.map(v=>v.play())).catch(()=>{if(ticket===seq)pause()});
+}
+videos[1].ontimeupdate=()=>{if(!busy)return;let t=videos[1].currentTime;frame(Math.min(47,Math.floor(t*16)));
+if(Math.abs(videos[0].currentTime-t)>.095)videos[0].currentTime=t};
+videos[1].onended=()=>{if(!busy)return;if($("auto").checked)draw(ix+1,null,true);else{pause();videos.forEach(v=>v.currentTime=0);frame(0)}};
+$("timeline").oninput=e=>{pause();let n=Number(e.target.value);videos.forEach(v=>v.currentTime=n/16);frame(n)};
+$("play").onclick=()=>busy?pause():play();$("auto").onchange=()=>{if($("auto").checked&&!busy)play()};
+$("prev").onclick=()=>draw(ix-1);$("next").onclick=()=>draw(ix+1);
+$("base").onchange=e=>draw(ix,e.target.value);$("mobile").onchange=e=>draw(list.indexOf(by[e.target.value]));
+$("reset").onclick=()=>draw(ix);$("allLink").onclick=()=>$("all").open=true;
+$("full").onclick=()=>{let n=document.querySelector(".hero");if(n.requestFullscreen)n.requestFullscreen();else window.open(videos[1].src)};
+document.querySelectorAll("button[data-i]").forEach(n=>n.onclick=()=>{draw(+n.dataset.i);window.scrollTo(0,0)});
+draw(by[location.hash.slice(1)]?list.indexOf(by[location.hash.slice(1)]):ix);
+</script></body></html>
